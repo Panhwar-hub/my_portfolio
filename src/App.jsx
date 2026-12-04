@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import RetinaScan from "./RetinaScan.jsx";
 import {
-  profile, stats, threads, research, builds, projects,
-  experience, education, skills, certs, languages,
+  profile, stats, focus, achievements, experience, research,
+  skills, education, certs, languages,
 } from "./data.js";
 
 const nav = [
-  ["research", "Research"],
-  ["engineering", "Engineering"],
+  ["achievements", "Achievements"],
   ["experience", "Experience"],
+  ["research", "Research"],
   ["skills", "Skills"],
   ["contact", "Contact"],
 ];
@@ -24,58 +23,43 @@ function useReveal() {
       (entries) => entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       }),
-      { rootMargin: "0px 0px -8% 0px" }
+      { rootMargin: "0px 0px -6% 0px" }
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
   }, []);
 }
 
-function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem("theme") || ""; } catch { return ""; }
-  });
-  useEffect(() => {
-    const r = document.documentElement;
-    if (theme) r.dataset.theme = theme; else delete r.dataset.theme;
-    try { theme ? localStorage.setItem("theme", theme) : localStorage.removeItem("theme"); } catch {}
-  }, [theme]);
-  const toggle = () => {
-    const dark = theme
-      ? theme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setTheme(dark ? "light" : "dark");
-  };
-  return toggle;
-}
-
-const Icon = {
-  mail: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" /></svg>,
+const I = {
+  mail: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>,
   gh: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg>,
-  li: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4z M6 4.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4 M10 9h4v1.6c.6-1 1.9-1.9 3.6-1.9 3 0 3.4 2 3.4 4.6V20h-4v-5.6c0-1.3 0-2.9-1.8-2.9S13 13 13 14.3V20h-3z" /></svg>,
+  li: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17" /></svg>,
   doc: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" /></svg>,
   arrow: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7 M8 7h9v9" /></svg>,
-  moon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>,
+  pin: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>,
+  // focus-area icons
+  ai: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z" /></svg>,
+  ops: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4H3zM3 13h18v4H3z" /><path d="M7 9h.01M7 15h.01" /></svg>,
+  med: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>,
+  llm: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></svg>,
 };
 
-function Header({ onTheme }) {
+function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="top">
       <div className="wrap top-in">
-        <a href="#top" className="mark" aria-label="Parvez Ali — home">
-          <span className="mono-badge">PA</span>
-          <span className="mark-name">Parvez Ali</span>
+        <a href="#top" className="mark" aria-label="Parvez Ali, home">
+          <span className="badge">PA</span>
+          <span>Parvez Ali</span>
         </a>
         <nav className={open ? "open" : ""} onClick={() => setOpen(false)}>
           {nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          <a className="nav-cv" href={profile.cv} target="_blank" rel="noreferrer">Download CV</a>
         </nav>
-        <div className="top-actions">
-          <button className="icon-btn" onClick={onTheme} aria-label="Toggle colour theme">{Icon.moon}</button>
-          <button className="icon-btn menu" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-            <span /><span />
-          </button>
-        </div>
+        <button className="menu" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+          <span /><span />
+        </button>
       </div>
     </header>
   );
@@ -86,25 +70,35 @@ function Hero() {
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="status"><span className="pulse" />{profile.status} · {profile.location}</p>
+          <p className="status"><span className="dot" />{profile.status}</p>
           <h1>
-            I build medical&nbsp;AI that knows <em>when not to be trusted</em> and ship it into real clinics.
+            AI engineer building <span className="hl">medical imaging</span> systems that run in real clinics.
           </h1>
           <p className="lede">
-            I'm Parvez, a machine learning engineer at <strong>deepeye Medical</strong> in Munich.
-            I work on retinal OCT: forecasting treatment from longitudinal scans, testing whether model
-            confidence holds up under distribution shift, and running those models live in ophthalmology practices.
+            I'm Parvez, a software engineer at <strong>deepeye Medical</strong>. I train deep learning models
+            on retinal OCT, ship them to production with Ray, ONNX, Docker and GCP, and research how reliable
+            they stay over time. I also build with LLMs, RAG and agentic workflows.
           </p>
           <div className="cta">
-            <a className="btn primary" href={`mailto:${profile.email}`}>{Icon.mail}Get in touch</a>
-            <a className="btn" href={profile.cv} target="_blank" rel="noreferrer">{Icon.doc}CV</a>
-            <a className="btn ghost" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">{Icon.gh}</a>
-            <a className="btn ghost" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">{Icon.li}</a>
+            <a className="btn primary" href={`mailto:${profile.email}`}>{I.mail}Get in touch</a>
+            <a className="btn" href={profile.cv} target="_blank" rel="noreferrer">{I.doc}Download CV</a>
+            <a className="btn icon" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">{I.gh}</a>
+            <a className="btn icon" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">{I.li}</a>
           </div>
+          <p className="loc">{I.pin}{profile.location}</p>
         </div>
-        <div className="hero-visual">
-          <RetinaScan />
-        </div>
+        <aside className="focus-card" aria-label="What I do">
+          <p className="focus-head">What I do</p>
+          {focus.map((f) => (
+            <div key={f.key} className={`focus c-${f.key}`}>
+              <span className="tile">{I[f.key]}</span>
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            </div>
+          ))}
+        </aside>
       </div>
       <div className="wrap">
         <dl className="stats">
@@ -117,34 +111,79 @@ function Hero() {
   );
 }
 
-function SectionHead({ n, kicker, title, children }) {
+function Head({ kicker, title, children }) {
   return (
     <div className="sec-head" data-reveal>
-      <p className="kicker"><span>{n}</span>{kicker}</p>
+      <p className="kicker">{kicker}</p>
       <h2>{title}</h2>
       {children && <p className="sec-sub">{children}</p>}
     </div>
   );
 }
 
-function About() {
+function Achievements() {
   return (
-    <section className="sec" id="about">
+    <section className="sec alt" id="achievements">
       <div className="wrap">
-        <SectionHead n="00" kicker="About" title="Electrical engineer by training, medical-imaging researcher by choice.">
-          I started with circuits, sensors and embedded systems at Sukkur IBA, moved to Germany for a joint
-          master's in AI & Data Science, and found the problem I care about in ophthalmology: models that are
-          accurate on a benchmark aren't automatically safe in a clinic. My work sits where research and
-          deployment meet. Next, I'm looking for a PhD where I can go deeper.
-        </SectionHead>
-        <div className="threads">
-          {threads.map((t) => (
-            <article key={t.k} className="thread" data-reveal>
-              <span className="tk">{t.k}</span>
-              <h3>{t.title}</h3>
-              <p>{t.body}</p>
-            </article>
-          ))}
+        <Head kicker="Achievements" title="Measurable impact">
+          Results from production engineering, applied AI and medical imaging research.
+        </Head>
+        {achievements.map((g) => (
+          <div key={g.key} className={`ach-group c-${g.key}`}>
+            <h3 className="ach-title" data-reveal><span className="tile sm">{I[g.key]}</span>{g.group}</h3>
+            <div className="ach-grid" style={{ "--n": g.items.length }}>
+              {g.items.map((a) => (
+                <article key={a.title} className="ach" data-reveal>
+                  <p className="metric">{a.metric}</p>
+                  <h4>{a.title}</h4>
+                  <p>{a.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section className="sec" id="experience">
+      <div className="wrap two-col">
+        <div>
+          <Head kicker="Experience" title="Where I've worked" />
+          <ol className="timeline">
+            {experience.map((e) => (
+              <li key={e.role + e.period} data-reveal>
+                <div className="t-top">
+                  <h3>{e.role}</h3>
+                  <span className="t-when">{e.period}</span>
+                </div>
+                <p className="t-org">{e.org} · {e.place}</p>
+                <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <Head kicker="Education" title="Where I've studied" />
+          <div className="edu">
+            {education.map((e) => (
+              <article key={e.degree} className="card" data-reveal>
+                <span className="t-when">{e.period}</span>
+                <h3>{e.degree}</h3>
+                <p className="t-org">{e.org}</p>
+                <p className="pill">{e.note}</p>
+              </article>
+            ))}
+          </div>
+          <div className="card side" data-reveal>
+            <h3>Certifications</h3>
+            <ul className="plain">{certs.map((c) => <li key={c}>{c}</li>)}</ul>
+            <h3>Languages</h3>
+            <ul className="plain">{languages.map((l) => <li key={l}>{l}</li>)}</ul>
+          </div>
         </div>
       </div>
     </section>
@@ -155,94 +194,20 @@ function Research() {
   return (
     <section className="sec alt" id="research">
       <div className="wrap">
-        <SectionHead n="01" kicker="Research" title="Questions I'm working on." />
+        <Head kicker="Research & projects" title="Selected work">
+          Trustworthy medical AI, representation learning and applied machine learning.
+        </Head>
         <div className="papers">
-          {research.map((r, i) => (
-            <article key={r.title} className={`paper ${i === 0 ? "lead" : ""}`} data-reveal>
-              <div className="paper-meta">
-                <span className="pill">{r.tag}</span>
-                <span className="when">{r.period}</span>
-              </div>
+          {research.map((r) => (
+            <article key={r.title} className="card paper" data-reveal>
+              <span className="tag">{r.tag}</span>
               <h3>{r.title}</h3>
               <p className="where">{r.where}</p>
-              <p>{r.summary}</p>
-              <ul className="ticks">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              <p>{r.body}</p>
               <div className="kw">{r.keywords.map((k) => <span key={k}>{k}</span>)}</div>
+              {r.link && <a className="more" href={r.link} target="_blank" rel="noreferrer">Code & data {I.arrow}</a>}
             </article>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Engineering() {
-  return (
-    <section className="sec" id="engineering">
-      <div className="wrap">
-        <SectionHead n="02" kicker="Engineering" title="Systems that leave the notebook.">
-          Research only matters if it can run somewhere. These are the systems I've built around models — in clinics and in the lab.
-        </SectionHead>
-        <div className="builds">
-          {builds.map((b) => (
-            <article key={b.title} className="build" data-reveal>
-              <p className="build-kind">{b.kind}</p>
-              <h3>{b.title}</h3>
-              <p>{b.body}</p>
-              {b.detail.length > 0 && <ul className="ticks">{b.detail.map((d) => <li key={d}>{d}</li>)}</ul>}
-              <div className="kw">{b.stack.map((s) => <span key={s}>{s}</span>)}</div>
-            </article>
-          ))}
-        </div>
-
-        <h3 className="sub-title" data-reveal>Other projects</h3>
-        <div className="proj-list">
-          {projects.map((p) => (
-            <article key={p.title} className="proj" data-reveal>
-              <h4>{p.title}</h4>
-              <p>{p.body}</p>
-              <div className="kw small">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
-            </article>
-          ))}
-          <a className="proj more" href={profile.github} target="_blank" rel="noreferrer" data-reveal>
-            <h4>More on GitHub {Icon.arrow}</h4>
-            <p>Notebooks, coursework and earlier web projects at github.com/Panhwar-hub.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Experience() {
-  return (
-    <section className="sec alt" id="experience">
-      <div className="wrap two-col">
-        <div>
-          <SectionHead n="03" kicker="Experience" title="Where I've worked." />
-          <ol className="timeline">
-            {experience.map((e) => (
-              <li key={e.role + e.period} data-reveal>
-                <span className="t-when">{e.period}</span>
-                <h3>{e.role}</h3>
-                <p className="t-org">{e.org} · {e.place}</p>
-                <p>{e.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <SectionHead n="04" kicker="Education" title="Where I've studied." />
-          <div className="edu">
-            {education.map((e) => (
-              <article key={e.degree} data-reveal>
-                <span className="t-when">{e.period}</span>
-                <h3>{e.degree}</h3>
-                <p className="t-org">{e.org}</p>
-                <p className="edu-note">{e.note}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>
@@ -253,24 +218,14 @@ function Skills() {
   return (
     <section className="sec" id="skills">
       <div className="wrap">
-        <SectionHead n="05" kicker="Toolkit" title="What I work with." />
+        <Head kicker="Skills" title="What I work with" />
         <div className="skills">
           {skills.map((s) => (
-            <div key={s.group} className="skill" data-reveal>
+            <div key={s.group} className="card skill" data-reveal>
               <h3>{s.group}</h3>
               <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>
           ))}
-        </div>
-        <div className="extras" data-reveal>
-          <div>
-            <h3>Certifications</h3>
-            <ul>{certs.map((c) => <li key={c}>{c}</li>)}</ul>
-          </div>
-          <div>
-            <h3>Languages</h3>
-            <ul>{languages.map((l) => <li key={l}>{l}</li>)}</ul>
-          </div>
         </div>
       </div>
     </section>
@@ -280,40 +235,38 @@ function Skills() {
 function Contact() {
   return (
     <section className="contact" id="contact">
-      <div className="wrap" data-reveal>
-        <p className="kicker"><span>06</span>Contact</p>
-        <h2>Looking for a PhD student who can do the research <em>and</em> make it run?</h2>
-        <p className="sec-sub">
-          I'm open to doctoral positions in medical image analysis, trustworthy machine learning,
-          and perception for robotics. I'm also happy to talk about OCT, uncertainty, or clinical deployment.
-        </p>
-        <a className="big-mail" href={`mailto:${profile.email}`}>{profile.email}{Icon.arrow}</a>
-        <div className="cta">
-          <a className="btn" href={profile.github} target="_blank" rel="noreferrer">{Icon.gh}GitHub</a>
-          <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">{Icon.li}LinkedIn</a>
-          <a className="btn" href={profile.cv} target="_blank" rel="noreferrer">{Icon.doc}Download CV</a>
+      <div className="wrap">
+        <div className="contact-box" data-reveal>
+          <p className="kicker">Contact</p>
+          <h2>Let's build reliable AI together.</h2>
+          <p className="sec-sub">
+            I'm open to PhD positions and happy to talk about AI engineering, MLOps, medical imaging or LLM-based systems.
+          </p>
+          <div className="cta">
+            <a className="btn primary" href={`mailto:${profile.email}`}>{I.mail}{profile.email}</a>
+            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">{I.li}LinkedIn</a>
+            <a className="btn" href={profile.github} target="_blank" rel="noreferrer">{I.gh}GitHub</a>
+          </div>
         </div>
       </div>
       <footer className="wrap foot">
         <span>© {new Date().getFullYear()} Parvez Ali</span>
-        <span>Munich, Germany</span>
+        <span>{profile.location}</span>
       </footer>
     </section>
   );
 }
 
 export default function App() {
-  const toggleTheme = useTheme();
   useReveal();
   return (
     <>
-      <Header onTheme={toggleTheme} />
+      <Header />
       <main>
         <Hero />
-        <About />
-        <Research />
-        <Engineering />
+        <Achievements />
         <Experience />
+        <Research />
         <Skills />
         <Contact />
       </main>
