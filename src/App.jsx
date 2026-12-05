@@ -195,7 +195,7 @@ function Research() {
     <section className="sec alt" id="research">
       <div className="wrap">
         <Head kicker="Research & projects" title="Selected work">
-          Trustworthy medical AI, representation learning and applied machine learning.
+          LLM and RAG tools, trustworthy medical AI and applied machine learning.
         </Head>
         <div className="papers">
           {research.map((r) => (
@@ -204,6 +204,7 @@ function Research() {
               <h3>{r.title}</h3>
               <p className="where">{r.where}</p>
               <p>{r.body}</p>
+              {r.metrics && <ul className="metrics">{r.metrics.map((m) => <li key={m}>{m}</li>)}</ul>}
               <div className="kw">{r.keywords.map((k) => <span key={k}>{k}</span>)}</div>
               {r.link && <a className="more" href={r.link} target="_blank" rel="noreferrer">Code & data {I.arrow}</a>}
             </article>

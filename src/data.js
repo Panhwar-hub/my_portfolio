@@ -171,6 +171,21 @@ export const experience = [
 
 export const research = [
   {
+    tag: "RAG · LLM",
+    title: "DICOM Integration Assistant",
+    where: "Local RAG over DICOM conformance statements",
+    body: "Answers questions about imaging integration, such as Query/Retrieve and Storage AE behaviour, with citations to the PDF and page. LangChain splits pages into passages, MiniLM embeddings find the three closest, and a LangGraph flow declines low-similarity questions or asks Llama 3.2 3B through local Ollama for a structured, cited answer.",
+    metrics: ["15/20 overall pass rate", "79% reference page in top 3", "83% correct declines"],
+    keywords: ["LangChain", "LangGraph", "Ollama", "Hugging Face", "Pydantic", "DICOM"],
+  },
+  {
+    tag: "Agentic AI · Full-stack",
+    title: "Job Search Assistant",
+    where: "Single-user FastAPI app with a local LLM",
+    body: "Searches Greenhouse and Lever employer feeds, records matching phrases and prepares up to four applications per run, drafted by Llama 3.2 3B through Ollama from approved, source-referenced candidate facts. Every CV, letter and portal answer is reviewed and approved before export as PDF, ZIP or email, and submissions are tracked in SQLite.",
+    keywords: ["FastAPI", "SQLite", "Ollama", "Llama 3.2", "Human-in-the-loop"],
+  },
+  {
     tag: "Preprint · medRxiv",
     title: "Calibration drift of OCT biomarker classifiers at follow-up",
     where: "OLIVES dataset (PRIME & TREX-DME cohorts)",
