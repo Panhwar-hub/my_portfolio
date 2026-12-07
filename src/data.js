@@ -192,11 +192,11 @@ export const research = [
   {
     tag: "Preprint · medRxiv (not peer reviewed)",
     title: "Calibration drift of baseline-trained OCT biomarker classifiers at follow-up in diabetic macular disease: a paired analysis of the OLIVES dataset",
-    where: "Parvez Ali, Sajad Ali · medRxiv preprint, 2026",
+    where: "Parvez Ali, Sajad Ali · medRxiv preprint, 2026 · DOI 10.64898/2026.12.04.26369726",
     body: "Do a model's probabilities stay trustworthy after treatment? ResNet-18 and ConvNeXt-Tiny classifiers trained at baseline lose calibration and discrimination at follow-up, and prior-shift corrections (BBSE, MLLS) don't fix it.",
     keywords: ["Calibration", "Distribution shift", "OCT", "PyTorch"],
-    doi: "https://doi.org/10.64898/2026.12.04.26369726",
-    link: "https://github.com/Panhwar-hub/Trustworthiness-of-OCT-biomarker-models-under-treatment-induced-shift-OLIVES",
+    doi: "https://www.medrxiv.org/content/10.64898/2026.12.04.26369726v1",
+    link: "https://github.com/Panhwar-hub/Trustworthiness-of-OCT-biomarker-models-under-treatment-induced-shift-OLIVES-",
   },
   {
     tag: "M.Sc. thesis",
