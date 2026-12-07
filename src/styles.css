@@ -181,6 +181,10 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .ach h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
 .ach p:last-child { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
 
+.evidence { margin: 16px 0 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+.evidence img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.evidence figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+
 /* ---------- experience ---------- */
 .two-col { display: grid; gap: 56px; }
 @media (min-width: 960px) { .two-col { grid-template-columns: 1.25fr .75fr; gap: 64px; } }
@@ -222,6 +226,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .kw span { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--bg-alt); border: 1px solid var(--line); color: var(--ink-2); }
 .metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .metrics li { font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: var(--ai-soft); color: var(--ai); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .more { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 6px; }
 .more svg { width: 15px; height: 15px; }
 .more:hover { color: var(--accent-ink); }

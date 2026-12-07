@@ -48,6 +48,10 @@ export const achievements = [
   {
     key: "ops",
     group: "Software & MLOps",
+    evidence: {
+      src: "gcp-cost-drop.png",
+      caption: "GCP billing summary after the Ray gateway and ONNX changes: total spend down 36% month over month, Compute Engine down 48%. Amounts hidden.",
+    },
     items: [
       {
         metric: "up to 35%",
@@ -109,7 +113,7 @@ export const achievements = [
       {
         metric: "9,408",
         title: "B-scans in a calibration study",
-        body: "Showed that baseline-trained OCT classifiers drift at follow-up (IRF ECE 0.037 → 0.083) across 87 patients, with patient-grouped 5-fold CV and 2,000 bootstraps. Preprint submitted to medRxiv.",
+        body: "Showed that baseline-trained OCT classifiers drift at follow-up (IRF ECE 0.037 → 0.083) across 87 patients, with patient-grouped 5-fold CV and 2,000 bootstraps. Preprint published on medRxiv.",
       },
       {
         metric: "4",
@@ -186,11 +190,12 @@ export const research = [
     keywords: ["FastAPI", "SQLite", "Ollama", "Llama 3.2", "Human-in-the-loop"],
   },
   {
-    tag: "Preprint · medRxiv",
-    title: "Calibration drift of OCT biomarker classifiers at follow-up",
-    where: "OLIVES dataset (PRIME & TREX-DME cohorts)",
+    tag: "Preprint · medRxiv (not peer reviewed)",
+    title: "Calibration drift of baseline-trained OCT biomarker classifiers at follow-up in diabetic macular disease: a paired analysis of the OLIVES dataset",
+    where: "Parvez Ali, Sajad Ali · medRxiv preprint, 2026",
     body: "Do a model's probabilities stay trustworthy after treatment? ResNet-18 and ConvNeXt-Tiny classifiers trained at baseline lose calibration and discrimination at follow-up, and prior-shift corrections (BBSE, MLLS) don't fix it.",
     keywords: ["Calibration", "Distribution shift", "OCT", "PyTorch"],
+    doi: "https://doi.org/10.64898/2026.12.04.26369726",
     link: "https://github.com/Panhwar-hub/Trustworthiness-of-OCT-biomarker-models-under-treatment-induced-shift-OLIVES",
   },
   {

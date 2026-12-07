@@ -140,6 +140,12 @@ function Achievements() {
                 </article>
               ))}
             </div>
+            {g.evidence && (
+              <figure className="evidence" data-reveal>
+                <img src={g.evidence.src} alt="Google Cloud billing summary showing a 36% month-over-month cost decrease" loading="lazy" />
+                <figcaption>{g.evidence.caption}</figcaption>
+              </figure>
+            )}
           </div>
         ))}
       </div>
@@ -206,7 +212,12 @@ function Research() {
               <p>{r.body}</p>
               {r.metrics && <ul className="metrics">{r.metrics.map((m) => <li key={m}>{m}</li>)}</ul>}
               <div className="kw">{r.keywords.map((k) => <span key={k}>{k}</span>)}</div>
-              {r.link && <a className="more" href={r.link} target="_blank" rel="noreferrer">Code & data {I.arrow}</a>}
+              {(r.doi || r.link) && (
+                <div className="links">
+                  {r.doi && <a className="more" href={r.doi} target="_blank" rel="noreferrer">Read preprint {I.arrow}</a>}
+                  {r.link && <a className="more" href={r.link} target="_blank" rel="noreferrer">Code & data {I.arrow}</a>}
+                </div>
+              )}
             </article>
           ))}
         </div>
